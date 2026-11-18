@@ -1,0 +1,28 @@
+# Free scheduled job (replaces Render until there is funding).
+# Every 30 min to stay inside the free Actions minutes for a private repo.
+name: Heartbeat
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - run: uv sync --frozen --no-dev
+      - run: uv run python -m jobs.heartbeat
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          HEARTBEAT_URL: ${{ secrets.HEARTBEAT_URL }}
