@@ -1,0 +1,16 @@
+# Every scheduled job lives here as code.
+services:
+  - type: cron
+    name: veritas-heartbeat
+    runtime: python
+    schedule: "*/5 * * * *"
+    rootDir: pipeline
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run python -m jobs.heartbeat
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: HEARTBEAT_URL
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
