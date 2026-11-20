@@ -1,0 +1,113 @@
+# Watchlist seed: companies whose names appear in prediction markets.
+# name: canonical name. aliases: other strings to match. exact: true = case-sensitive
+# (use for names that are also common words, e.g. Apple, Meta, Target).
+- {name: Apple, aliases: [AAPL, iPhone, Tim Cook], exact: true}
+- {name: Microsoft, aliases: [MSFT]}
+- {name: Alphabet, aliases: [Google, GOOGL, Gemini, Waymo, YouTube]}
+- {name: Amazon, aliases: [AMZN, AWS], exact: true}
+- {name: Meta, aliases: [Facebook, Instagram, WhatsApp, META], exact: true}
+- {name: Nvidia, aliases: [NVDA]}
+- {name: Tesla, aliases: [TSLA, Elon Musk]}
+- {name: OpenAI, aliases: [ChatGPT, GPT-5, GPT-6, Sam Altman, Sora]}
+- {name: Anthropic, aliases: [Claude]}
+- {name: xAI, aliases: [Grok]}
+- {name: SpaceX, aliases: [Starship, Starlink]}
+- {name: Netflix, aliases: [NFLX]}
+- {name: Intel, aliases: [INTC], exact: true}
+- {name: AMD, aliases: [Advanced Micro Devices], exact: true}
+- {name: Broadcom, aliases: [AVGO]}
+- {name: Oracle, aliases: [ORCL], exact: true}
+- {name: Salesforce, aliases: [CRM]}
+- {name: Adobe, aliases: [ADBE]}
+- {name: IBM, aliases: [], exact: true}
+- {name: Palantir, aliases: [PLTR]}
+- {name: Uber, aliases: []}
+- {name: Airbnb, aliases: [ABNB]}
+- {name: DoorDash, aliases: [DASH]}
+- {name: Coinbase, aliases: [COIN]}
+- {name: Robinhood, aliases: [HOOD]}
+- {name: Strategy, aliases: [MicroStrategy, MSTR], exact: true}
+- {name: Circle, aliases: [CRCL], exact: true}
+- {name: Binance, aliases: []}
+- {name: Kraken, aliases: []}
+- {name: Tether, aliases: [USDT], exact: true}
+- {name: Stripe, aliases: []}
+- {name: PayPal, aliases: [PYPL]}
+- {name: Block, aliases: [Square, Cash App], exact: true}
+- {name: Visa, aliases: [], exact: true}
+- {name: Mastercard, aliases: []}
+- {name: JPMorgan, aliases: [JP Morgan, Jamie Dimon]}
+- {name: Goldman Sachs, aliases: []}
+- {name: Morgan Stanley, aliases: []}
+- {name: Bank of America, aliases: []}
+- {name: Citigroup, aliases: [Citi]}
+- {name: Wells Fargo, aliases: []}
+- {name: BlackRock, aliases: []}
+- {name: Berkshire Hathaway, aliases: [Warren Buffett]}
+- {name: Walmart, aliases: [WMT]}
+- {name: Costco, aliases: []}
+- {name: Target, aliases: [TGT], exact: true}
+- {name: Home Depot, aliases: []}
+- {name: Nike, aliases: []}
+- {name: Starbucks, aliases: []}
+- {name: McDonald's, aliases: [McDonalds]}
+- {name: Coca-Cola, aliases: [Coca Cola]}
+- {name: PepsiCo, aliases: [Pepsi]}
+- {name: Disney, aliases: []}
+- {name: Warner Bros. Discovery, aliases: [Warner Bros]}
+- {name: Paramount, aliases: [Skydance]}
+- {name: Comcast, aliases: [NBCUniversal]}
+- {name: Spotify, aliases: []}
+- {name: Roblox, aliases: []}
+- {name: Nintendo, aliases: []}
+- {name: Sony, aliases: [PlayStation]}
+- {name: Microsoft Xbox, aliases: [Xbox]}
+- {name: Electronic Arts, aliases: []}
+- {name: Take-Two, aliases: [Rockstar, GTA VI, GTA 6]}
+- {name: Valve, aliases: [Steam], exact: true}
+- {name: Boeing, aliases: []}
+- {name: Lockheed Martin, aliases: []}
+- {name: Ford, aliases: [], exact: true}
+- {name: General Motors, aliases: [GM], exact: true}
+- {name: Rivian, aliases: []}
+- {name: Lucid, aliases: [], exact: true}
+- {name: BYD, aliases: []}
+- {name: Toyota, aliases: []}
+- {name: Volkswagen, aliases: []}
+- {name: Samsung, aliases: []}
+- {name: TSMC, aliases: [Taiwan Semiconductor]}
+- {name: ASML, aliases: []}
+- {name: Qualcomm, aliases: []}
+- {name: Micron, aliases: []}
+- {name: Huawei, aliases: []}
+- {name: Xiaomi, aliases: []}
+- {name: Alibaba, aliases: []}
+- {name: Tencent, aliases: []}
+- {name: ByteDance, aliases: [TikTok]}
+- {name: Baidu, aliases: [DeepSeek]}
+- {name: Snap, aliases: [Snapchat], exact: true}
+- {name: Reddit, aliases: []}
+- {name: Pinterest, aliases: []}
+- {name: X Corp, aliases: [Twitter]}
+- {name: Truth Social, aliases: [Trump Media, DJT]}
+- {name: Discord, aliases: []}
+- {name: Zoom, aliases: [], exact: true}
+- {name: Shopify, aliases: []}
+- {name: Snowflake, aliases: [], exact: true}
+- {name: CrowdStrike, aliases: []}
+- {name: Cloudflare, aliases: []}
+- {name: Databricks, aliases: []}
+- {name: Perplexity, aliases: []}
+- {name: Mistral, aliases: [], exact: true}
+- {name: Pfizer, aliases: []}
+- {name: Moderna, aliases: []}
+- {name: Eli Lilly, aliases: [Lilly, Zepbound]}
+- {name: Novo Nordisk, aliases: [Wegovy, Ozempic]}
+- {name: UnitedHealth, aliases: []}
+- {name: ExxonMobil, aliases: [Exxon]}
+- {name: Chevron, aliases: []}
+- {name: Saudi Aramco, aliases: [Aramco]}
+- {name: Intuitive Machines, aliases: []}
+- {name: Figma, aliases: []}
+- {name: Klarna, aliases: []}
+- {name: Chime, aliases: [], exact: true}

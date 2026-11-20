@@ -8,7 +8,7 @@ import psycopg
 
 from veritas.venues.models import EventRecord, MarketRecord, TradeRecord
 
-BATCH = 500
+BATCH = 100
 
 
 def _chunks[T](items: Iterable[T], size: int = BATCH) -> Iterable[list[T]]:
@@ -123,3 +123,21 @@ def insert_trades(conn: psycopg.Connection, records: Iterable[TradeRecord]) -> t
             sent += len(rows)
     conn.commit()
     return sent, skipped
+
+
+def add_to_watchlist(conn: psycopg.Connection, items: Iterable[tuple[str, str, str]]) -> int:
+    """items = (venue_id, venue_market_id, reason). Existing watchlist rows are left alone."""
+    n = 0
+    with conn.cursor() as cur:
+        for chunk in _chunks(items):
+            cur.executemany(
+                """
+                insert into watchlist (market_id, reason)
+                select id, %s from markets where venue_id = %s and venue_market_id = %s
+                on conflict (market_id) do nothing
+                """,
+                [(reason, venue, mid) for venue, mid, reason in chunk],
+            )
+            n += len(chunk)
+    conn.commit()
+    return n

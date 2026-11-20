@@ -10,10 +10,16 @@ dependencies = [
     "tenacity>=9.0",
     "structlog>=24.4",
     "sentry-sdk>=2.0",
+    "pyyaml>=6.0.3",
 ]
 
 [dependency-groups]
-dev = ["pytest>=8.3", "ruff>=0.6", "mypy>=1.11"]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "types-pyyaml>=6.0.12.20261113",
+]
 
 [build-system]
 requires = ["hatchling"]
