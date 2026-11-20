@@ -1,0 +1,40 @@
+[
+ {
+  "id": "7156624",
+  "question": "Will Marques Brownlee shave his head by March 31, 2027?",
+  "conditionId": "0x00ffdf4baaa11c14077660b8e4b2e80c9671789b1a9ca9550e60ae5dcb535ed4",
+  "description": "This market will resolve to \"Yes\" if Marques Brownlee publicly appears with a shaved head between market creation and March 31, 2027, 11:59 PM ET. Otherwise, this market will resolve to \"No\".\n\nA shaved head means his head hair has been shaved or buzzed to stubble length (for example, with clippers on the shortest guard) across the entire head, including the top. A bald head also qualifies. Trims, haircuts that keep his current style, or cuts limited to the sides or to part of the head will not qualify. Appearances involving wigs, bald caps, prosthetics, costumes, or digitally altered, edited, or AI-generated content will not qualify; the appearance must show the actual state of Brownlee's head.\n\nA qualifying appearance may occur in content published by Marques Brownlee himself, including on his MKBHD channels, in content published by another organization, or in another publicly available photograph or video whose authenticity is not credibly disputed. One qualifying appearance is sufficient; whether his hair later grows back is irrelevant.\n\nA qualifying appearance must occur within the window above and must be publicly available by April 14, 2027, 11:59 PM ET. Material first made publicly available after that time will not qualify.\n\nThe primary resolution source for this market will be publicly available photographic and video evidence of Marques Brownlee, including content published on his official channels; however, a consensus of credible reporting may also be used.",
+  "endDate": "2027-04-01T03:59:00Z",
+  "closed": false,
+  "active": true,
+  "outcomes": "[\"Yes\", \"No\"]",
+  "outcomePrices": "[\"0.365\", \"0.635\"]",
+  "clobTokenIds": "[\"94814248849068779007591020655956380263446497953367277530803406879734830691469\", \"37711507728983794551084949257373127562503001602591804089326369957508835640707\"]",
+  "umaResolutionStatuses": "[]",
+  "events": [
+   {
+    "id": "1419765",
+    "title": "Will Marques Brownlee shave his head by March 31, 2027?"
+   }
+  ]
+ },
+ {
+  "id": "7162783",
+  "question": "Clippers vs. Spurs: O/U 245.5",
+  "conditionId": "0x57d0dcc2573b3ce2f75220297b684519c1d370797e65a596400db5eb27dc838a",
+  "description": "In the upcoming NBA game between Clippers and Spurs, originally scheduled for Thursday, November 19, 2026 at 8:00 PM ET (as of creation of the first market related to the event):\n\nThis market will resolve to \"Over\" if the Clippers and Spurs combine to score 246 or more points in this game.\n\nIf the combined total is less than 246, this market will resolve to \"Under\".\n\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Saturday, November 21, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve 50-50.",
+  "endDate": "2026-11-20T01:00:00Z",
+  "closed": false,
+  "active": true,
+  "outcomes": "[\"Over\", \"Under\"]",
+  "outcomePrices": "[\"0.144\", \"0.856\"]",
+  "clobTokenIds": "[\"57327496444042079614363625509524368167973398683387633414875830808979592082378\", \"60128671291226933599608767331675404247545037263391338370339248232640035583870\"]",
+  "umaResolutionStatuses": "[]",
+  "events": [
+   {
+    "id": "1318456",
+    "title": "Clippers vs. Spurs"
+   }
+  ]
+ }
+]
