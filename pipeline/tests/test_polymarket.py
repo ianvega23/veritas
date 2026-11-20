@@ -36,7 +36,7 @@ def data(
 
 def test_markets_parsed() -> None:
     raw = load("markets")
-    c = gamma(lambda r: httpx.Response(200, json=raw))
+    c = gamma(lambda r: httpx.Response(200, json={"markets": raw, "next_cursor": None}))
     ms = list(c.markets())
     assert len(ms) == len(raw)
     assert ms[0].venue_id == "polymarket"
@@ -53,28 +53,30 @@ def test_resolved_outcome() -> None:
     raw[0]["outcomePrices"] = '["1", "0"]'
     raw[1]["closed"] = True
     raw[1]["outcomePrices"] = ["0", "1"]
-    ms = list(gamma(lambda r: httpx.Response(200, json=raw)).markets())
+    ms = list(gamma(lambda r: httpx.Response(200, json={"markets": raw})).markets())
     assert [m.outcome for m in ms] == ["yes", "no"]
 
 
 def test_events_parsed() -> None:
     raw = load("events")
-    e = next(iter(gamma(lambda r: httpx.Response(200, json=raw)).events()))
+    e = next(iter(gamma(lambda r: httpx.Response(200, json={"events": raw})).events()))
     assert e.venue_event_id == str(raw[0]["id"])
     assert e.title
 
 
-def test_gamma_offset_pagination() -> None:
-    offsets: list[str | None] = []
+def test_gamma_keyset_pagination_follows_cursor() -> None:
+    cursors: list[str | None] = []
 
     def handler(req: httpx.Request) -> httpx.Response:
-        offsets.append(req.url.params.get("offset"))
-        n = 2 if req.url.params["offset"] == "0" else 1
-        return httpx.Response(200, json=load("markets")[:n])
+        cur = req.url.params.get("after_cursor")
+        cursors.append(cur)
+        assert req.url.path == "/markets/keyset"
+        nxt = {None: "c2", "c2": "c3", "c3": None}[cur]
+        return httpx.Response(200, json={"markets": load("markets"), "next_cursor": nxt})
 
-    list(gamma(handler).markets())
-    # The mock returns fewer than the page limit, so it stops after one page.
-    assert offsets == ["0"]
+    ms = list(gamma(handler).markets())
+    assert cursors == [None, "c2", "c3"]
+    assert len(ms) == 3 * len(load("markets"))
 
 
 def test_trades_parsed_with_wallet_and_yes_price() -> None:

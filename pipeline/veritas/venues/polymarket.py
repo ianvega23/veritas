@@ -131,19 +131,22 @@ class PolymarketGammaClient(_Base):
             client or httpx.Client(base_url=GAMMA_URL, timeout=30), limiter, snapshots, sleep
         )
 
-    def _pages(self, path: str, params: dict[str, Any], limit: int = 100) -> Iterator[list[Any]]:
-        offset = 0
+    def _pages(
+        self, path: str, key: str, params: dict[str, Any], limit: int = 500
+    ) -> Iterator[list[Any]]:
+        """Keyset pagination: plain offsets stop working a few thousand rows in."""
+        cursor: str | None = None
         while True:
-            page = self._get(path, {**params, "limit": limit, "offset": offset})
-            if not page:
+            body = self._get(path, {**params, "limit": limit, "after_cursor": cursor})
+            items = body.get(key) or []
+            if items:
+                yield items
+            cursor = body.get("next_cursor") or None
+            if not cursor:
                 return
-            yield page
-            if len(page) < limit:
-                return
-            offset += limit
 
     def events(self, **params: Any) -> Iterator[EventRecord]:
-        for page in self._pages("/events", params):
+        for page in self._pages("/events/keyset", "events", params):
             for e in page:
                 yield EventRecord(
                     venue_id=VENUE,
@@ -154,7 +157,7 @@ class PolymarketGammaClient(_Base):
                 )
 
     def markets(self, **params: Any) -> Iterator[MarketRecord]:
-        for page in self._pages("/markets", params):
+        for page in self._pages("/markets/keyset", "markets", params):
             for m in page:
                 if not m.get("conditionId"):
                     continue
