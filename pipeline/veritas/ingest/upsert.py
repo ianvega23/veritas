@@ -6,6 +6,7 @@ from itertools import islice
 
 import psycopg
 
+from veritas.feeds.models import FeedItem
 from veritas.venues.models import EventRecord, MarketRecord, TradeRecord
 
 BATCH = 100
@@ -137,6 +138,27 @@ def add_to_watchlist(conn: psycopg.Connection, items: Iterable[tuple[str, str, s
                 on conflict (market_id) do nothing
                 """,
                 [(reason, venue, mid) for venue, mid, reason in chunk],
+            )
+            n += len(chunk)
+    conn.commit()
+    return n
+
+
+def upsert_feed_items(conn: psycopg.Connection, items: Iterable[FeedItem]) -> int:
+    """Insert filings/news, ignoring ones already stored (published_at never changes)."""
+    n = 0
+    with conn.cursor() as cur:
+        for chunk in _chunks(items):
+            cur.executemany(
+                """
+                insert into feed_items (source, source_id, published_at, title, url, form_type)
+                values (%s, %s, %s, %s, %s, %s)
+                on conflict (source, source_id) do nothing
+                """,
+                [
+                    (i.source, i.source_id, i.published_at, i.title, i.url, i.form_type)
+                    for i in chunk
+                ],
             )
             n += len(chunk)
     conn.commit()

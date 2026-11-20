@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HAND-WRITTEN from Google News RSS's usual shape. Re-record from a live response later. -->
+<rss version="2.0">
+  <channel>
+    <title>"Example Corp" - Google News</title>
+    <item>
+      <title>Example Corp announces new product - Example Wire</title>
+      <link>https://news.example.com/articles/abc123</link>
+      <guid isPermaLink="false">CBMiabc123</guid>
+      <pubDate>Wed, 02 Dec 2026 15:30:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Item without a date is skipped</title>
+      <link>https://news.example.com/articles/nodate</link>
+      <guid isPermaLink="false">CBMinodate</guid>
+    </item>
+  </channel>
+</rss>

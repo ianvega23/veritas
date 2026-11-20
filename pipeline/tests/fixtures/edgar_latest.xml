@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!-- HAND-WRITTEN from SEC's documented Atom format. Re-record with a real response once a work
+     contact email exists (see tests/test_feeds.py). -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Latest Filings - Wed, 02 Dec 2026 16:10:00 EST</title>
+  <entry>
+    <title>8-K - EXAMPLE CORP (0000111111) (Filer)</title>
+    <link rel="alternate" type="text/html" href="https://www.sec.gov/Archives/edgar/data/111111/000011111126000001/0000111111-26-000001-index.htm"/>
+    <summary type="html">&lt;b&gt;Filed:&lt;/b&gt; 2026-12-02 &lt;b&gt;AccNo:&lt;/b&gt; 0000111111-26-000001 &lt;b&gt;Size:&lt;/b&gt; 12 KB</summary>
+    <updated>2026-12-02T16:05:11-05:00</updated>
+    <category scheme="https://www.sec.gov/" label="form type" term="8-K"/>
+    <id>urn:tag:sec.gov,2008:accession-number=0000111111-26-000001</id>
+  </entry>
+  <entry>
+    <title>4 - SAMPLE INC (0000222222) (Reporting)</title>
+    <link rel="alternate" type="text/html" href="https://www.sec.gov/Archives/edgar/data/222222/000022222226000002/0000222222-26-000002-index.htm"/>
+    <summary type="html">&lt;b&gt;Filed:&lt;/b&gt; 2026-12-02 &lt;b&gt;AccNo:&lt;/b&gt; 0000222222-26-000002 &lt;b&gt;Size:&lt;/b&gt; 5 KB</summary>
+    <updated>2026-12-02T16:04:00-05:00</updated>
+    <category scheme="https://www.sec.gov/" label="form type" term="4"/>
+    <id>urn:tag:sec.gov,2008:accession-number=0000222222-26-000002</id>
+  </entry>
+  <entry>
+    <title>Entry with no id is skipped</title>
+    <updated>2026-12-02T16:00:00-05:00</updated>
+  </entry>
+</feed>
