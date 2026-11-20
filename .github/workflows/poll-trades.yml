@@ -1,0 +1,31 @@
+# Trade pollers. GitHub Actions cron cannot run faster than every 5 minutes (and may drift),
+# so this is a free-tier stand-in for the plan's 1-2 minute cadence.
+name: Poll trades
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: poll-trades
+  cancel-in-progress: false
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy:
+      fail-fast: false
+      matrix:
+        venue: [kalshi, polymarket]
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
+      - run: uv sync --frozen --no-dev
+      - run: uv run python -m jobs.poll_trades ${{ matrix.venue }}
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
