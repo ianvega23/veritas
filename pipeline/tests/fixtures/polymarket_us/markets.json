@@ -1,0 +1,48 @@
+{
+ "markets": [
+  {
+   "id": "7974",
+   "question": "Major League Soccer Champion",
+   "slug": "tec-mls-winner-2026-11-07-vwh",
+   "endDate": "2027-01-01T21:20:09Z",
+   "category": "sports",
+   "description": "Will Vancouver Whitecaps FC win the 2026 MLS Cup, scheduled to conclude December 18, 2026? If the event is postponed, delayed, or rescheduled, the expiration date will be amended to align with the new event date. If the event is not rescheduled within two weeks of the originally scheduled date, the instrument may settle at last fair market prices. If the event is canceled, the instrument may settle at last fair market prices. If the team is eliminated from contention, the instrument will settle to $0.00. If multiple teams are declared as having attained victory, holders receive $1.00 divided by the number of such teams, rounded down to the nearest tick.",
+   "active": true,
+   "closed": false,
+   "outcomes": "[\"No\",\"Yes\"]",
+   "outcomePrices": "[\"0.1880\",\"0.826\"]",
+   "status": "MARKET_STATUS_OPEN",
+   "bestBidQuote": {
+    "value": "0.1740",
+    "currency": "USD"
+   },
+   "bestAskQuote": {
+    "value": "0.1880",
+    "currency": "USD"
+   },
+   "updatedAt": "2026-11-19T23:56:48Z"
+  },
+  {
+   "id": "7976",
+   "question": "Major League Soccer Champion",
+   "slug": "tec-mls-winner-2026-11-07-clb",
+   "endDate": "2027-01-01T21:20:09Z",
+   "category": "sports",
+   "description": "Will Columbus Crew win the 2026 MLS Cup, scheduled to conclude December 18, 2026? If the event is postponed, delayed, or rescheduled, the expiration date will be amended to align with the new event date. If the event is not rescheduled within two weeks of the originally scheduled date, the instrument may settle at last fair market prices. If the event is canceled, the instrument may settle at last fair market prices. If the team is eliminated from contention, the instrument will settle to $0.00. If multiple teams are declared as having attained victory, holders receive $1.00 divided by the number of such teams, rounded down to the nearest tick.",
+   "active": true,
+   "closed": false,
+   "outcomes": "[\"Yes\",\"No\"]",
+   "outcomePrices": "[\"0.0170\",\"0.998\"]",
+   "status": "MARKET_STATUS_OPEN",
+   "bestBidQuote": {
+    "value": "0.0020",
+    "currency": "USD"
+   },
+   "bestAskQuote": {
+    "value": "0.0170",
+    "currency": "USD"
+   },
+   "updatedAt": "2026-11-19T22:27:39Z"
+  }
+ ]
+}
