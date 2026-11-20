@@ -79,7 +79,7 @@ class KalshiClient:
                 return
 
     def events(self, **params: Any) -> Iterator[EventRecord]:
-        for page in self._pages("/events", "events", params):
+        for page in self._pages("/events", "events", params, limit=200):
             for e in page:
                 yield EventRecord(
                     venue_id=VENUE,
