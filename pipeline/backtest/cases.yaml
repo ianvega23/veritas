@@ -1,0 +1,43 @@
+# Backtest case library. Rule: never fill a field from memory. Every public_at needs a source_url.
+# status: confirmed (charged or admitted) | suspected (flagged by venue or credible on-chain analysts)
+# split: assigned once at creation by a seeded shuffle, never changed afterward
+#   (tuning half vs holdout half; holdout is run exactly once, after detection-v0 is tagged).
+#
+# - id: short-slug
+#   venue: polymarket | kalshi
+#   market_ids: []            # condition IDs (Polymarket) or tickers (Kalshi)
+#   summary: ""               # what happened, one or two sentences
+#   public_at: null           # ISO timestamp the information became public
+#   source_url: null
+#   status: suspected
+#   split: null
+#   controls: []              # 2 same-venue, same-category, similar-volume markets, no known insider activity
+
+cases:
+  - id: google-year-in-search-2025
+    venue: polymarket
+    market_ids: []
+    summary: TODO research
+    public_at: null
+    source_url: null
+    status: suspected
+    split: null
+    controls: []
+  - id: maduro-capture
+    venue: polymarket
+    market_ids: []
+    summary: TODO research
+    public_at: null
+    source_url: null
+    status: suspected
+    split: null
+    controls: []
+  - id: openai-launch
+    venue: polymarket
+    market_ids: []
+    summary: TODO research
+    public_at: null
+    source_url: null
+    status: suspected
+    split: null
+    controls: []

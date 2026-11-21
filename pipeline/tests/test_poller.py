@@ -30,12 +30,13 @@ class FakePoly:
 
 
 class FakeKalshi:
-    def __init__(self) -> None:
+    def __init__(self, data: list[TradeRecord] | None = None) -> None:
+        self.data = data or []
         self.calls: list[tuple[str | None, int | None]] = []
 
     def trades(self, ticker: str | None = None, min_ts: int | None = None, **_: Any) -> Any:
         self.calls.append((ticker, min_ts))
-        return iter([])
+        return iter(self.data)
 
 
 def patch(monkeypatch: Any, wl: list[tuple[str, datetime | None]]) -> list[Any]:
@@ -68,12 +69,25 @@ def test_polymarket_batches_of_twenty(monkeypatch: Any) -> None:
     assert [len(b) for b in client.asked] == [20, 20, 5]
 
 
-def test_kalshi_uses_watermark_or_initial_window(monkeypatch: Any) -> None:
-    last = NOW - timedelta(minutes=5)
-    patch(monkeypatch, [("T1", last), ("T2", None)])
-    client = FakeKalshi()
-    poller.poll_kalshi(None, client, lambda: NOW)  # type: ignore[arg-type]
-    assert client.calls == [
-        ("T1", int(last.timestamp())),
-        ("T2", int((NOW - poller.INITIAL_WINDOW).timestamp())),
-    ]
+def test_kalshi_single_windowed_query_filtered_to_watchlist(monkeypatch: Any) -> None:
+    marks = patch(monkeypatch, [("T1", None), ("T2", None)])
+    ran = NOW - timedelta(minutes=5)
+    monkeypatch.setattr(poller, "last_success", lambda c, v: ran)
+    client = FakeKalshi([tr("T1", "1", NOW), tr("OTHER", "2", NOW), tr("T2", "3", NOW)])
+    n = poller.poll_kalshi(None, client, lambda: NOW)  # type: ignore[arg-type]
+    # exactly one unfiltered request, starting at last run minus the overlap
+    assert client.calls == [(None, int((ran - poller.OVERLAP).timestamp()))]
+    assert n == 2  # trade in an unwatched market is dropped
+    assert marks == [{"T1": NOW, "T2": NOW}]
+
+
+def test_kalshi_first_run_and_long_outage_windows(monkeypatch: Any) -> None:
+    patch(monkeypatch, [("T1", None)])
+    monkeypatch.setattr(poller, "last_success", lambda c, v: None)
+    first = FakeKalshi()
+    poller.poll_kalshi(None, first, lambda: NOW)  # type: ignore[arg-type]
+    assert first.calls[0][1] == int((NOW - poller.INITIAL_WINDOW - poller.OVERLAP).timestamp())
+    monkeypatch.setattr(poller, "last_success", lambda c, v: NOW - timedelta(days=5))
+    stale = FakeKalshi()
+    poller.poll_kalshi(None, stale, lambda: NOW)  # type: ignore[arg-type]
+    assert stale.calls[0][1] == int((NOW - poller.MAX_LOOKBACK).timestamp())

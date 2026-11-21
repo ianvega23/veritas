@@ -14,7 +14,9 @@ from veritas.ingest.upsert import insert_trades
 from veritas.venues.models import TradeRecord
 
 INITIAL_WINDOW = timedelta(hours=1)  # how far back to look for a market never polled before
-BATCH = 20  # Polymarket data API: max condition IDs per call
+OVERLAP = timedelta(minutes=2)  # re-read this much before the last run; duplicates are ignored
+MAX_LOOKBACK = timedelta(hours=24)  # after a long outage, backfill by hand rather than here
+BATCH = 20 # Polymarket data API: max condition IDs per call
 
 
 class KalshiTrades(Protocol):
@@ -37,6 +39,18 @@ def watchlist(conn: psycopg.Connection, venue: str) -> list[tuple[str, datetime 
             (venue,),
         )
         return [(r[0], r[1]) for r in cur.fetchall()]
+
+
+def last_success(conn: psycopg.Connection, venue: str) -> datetime | None:
+    """Start time of the newest finished, error-free trade poll for this venue."""
+    with conn.cursor() as cur:
+        cur.execute(
+            "select max(started_at) from ingest_runs where job = 'poll_trades'"
+            " and venue_id = %s and finished_at is not null and errors = 0",
+            (venue,),
+        )
+        row = cur.fetchone()
+    return row[0] if row else None
 
 
 def _advance(conn: psycopg.Connection, venue: str, marks: dict[str, datetime]) -> None:
@@ -67,12 +81,21 @@ def poll_kalshi(
     client: KalshiTrades,
     now: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> int:
-    total = 0
-    for ticker, last in watchlist(conn, "kalshi"):
-        since = last or now() - INITIAL_WINDOW
-        trades = list(client.trades(ticker=ticker, min_ts=int(since.timestamp())))
-        total += _record(conn, "kalshi", trades)
-    return total
+    """One time-windowed query for every Kalshi trade, filtered to the watchlist in code.
+
+    Per-ticker polling needs one request per watched market (~10k), which cannot finish in a
+    cron slot. The window starts at the last successful run minus an overlap; inserts ignore
+    duplicates, so overlap and restarts are safe.
+    """
+    wanted = {t for t, _ in watchlist(conn, "kalshi")}
+    since = max(
+        (last_success(conn, "kalshi") or now() - INITIAL_WINDOW) - OVERLAP,
+        now() - MAX_LOOKBACK,
+    )
+    trades = [
+        t for t in client.trades(min_ts=int(since.timestamp())) if t.venue_market_id in wanted
+    ]
+    return _record(conn, "kalshi", trades)
 
 
 def poll_polymarket(
